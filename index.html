@@ -48,7 +48,7 @@ h2{font:500 clamp(30px,8vw,44px)/1.1 Fraunces,Georgia,serif;margin:0 0 14px}
 .top #bCat.on{color:var(--acc)}
 #dock{position:absolute;right:10px;bottom:calc(36px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;flex-direction:column;gap:14px}
 #dock button{width:60px;height:60px;padding:0;border-radius:50%;background:var(--sheet);color:var(--fg);font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 6px #0007}
-#dock #add{background:var(--acc);color:var(--accfg)}
+#dock #add{color:var(--acc)}
 #add{display:grid;place-items:center;padding:0;background:var(--acc);color:var(--accfg)}
 
 .empty{height:100%;display:grid;place-content:center;text-align:center;padding:32px;color:var(--mut)}
@@ -153,7 +153,7 @@ function render(keep){
   count();
 }
 function markMore(){$('#feed').querySelectorAll('.card p').forEach(p=>{const b=p.nextElementSibling;if(b&&b.classList.contains('more'))b.style.display=p.scrollHeight>p.clientHeight+2?'block':'none'})}
-function count(){const f=$('#feed'),n=f.children.length;if(!n||f.querySelector('.empty')){return}$('#cnt').textContent=(Math.round(f.scrollTop/f.clientHeight)+1)+' / '+n+(onlyFav||selCats?' · фильтр':'')}
+function count(){const f=$('#feed'),n=f.children.length;if(!n||f.querySelector('.empty')){return}const i=Math.round(f.scrollTop/f.clientHeight),cd=f.children[i];document.documentElement.style.background=document.body.style.background=(cd&&cd.style.background)||'';$('#cnt').textContent=(i+1)+' / '+n+(onlyFav||selCats?' · фильтр':'')}
 $('#feed').addEventListener('scroll',count,{passive:true});
 
 $('#feed').addEventListener('click',async e=>{
